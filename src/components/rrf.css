@@ -1,0 +1,48 @@
+.rrf {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2vw, 28px);
+  display: grid; gap: 22px;
+}
+.rrf__cap { display: grid; gap: 8px; }
+.rrf__cap .mono { color: var(--mute); font-size: 11px; }
+.rrf__q { font-family: var(--mono); font-size: 15px; }
+
+.rrf__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rrf__h { font-size: 11px; color: var(--red-deep); padding-bottom: 8px; border-bottom: 1px solid var(--ink); text-transform: none; }
+
+.rrf__list li {
+  display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  height: 38px; font-size: 13.5px; line-height: 1.2;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.25s, background 0.25s, color 0.25s;
+  cursor: default; outline-offset: -2px;
+}
+.rrf__d { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rrf__r { color: var(--mute); font-size: 11px; }
+.rrf__s { font-size: 11px; color: var(--ink-2); }
+.rrf__list li[data-dim='true'] { opacity: 0.3; }
+.rrf__list li[data-hot='true'] { background: var(--red); color: var(--white); }
+.rrf__list li[data-hot='true'] .rrf__r, .rrf__list li[data-hot='true'] .rrf__s { color: var(--white); }
+
+.rrf__list--fused { position: relative; }
+.rrf__list--fused li {
+  position: absolute; left: 0; right: 0; top: 0;
+  transition: transform 0.6s var(--ease-out), opacity 0.25s, background 0.25s, color 0.25s;
+}
+.rrf__list--fused li[data-top='true'] .rrf__d { font-weight: 600; }
+.rrf__list--fused li[data-top='true']:not([data-hot='true']) .rrf__r { color: var(--red); }
+
+.rrf__k { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: center; }
+.rrf__k label { font-size: 12px; min-width: 7ch; text-transform: none; }
+.rrf__hint { grid-column: 1 / -1; font-size: 13px; color: var(--mute); }
+
+.rrf input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; }
+.rrf input[type='range']::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+.rrf input[type='range']::-moz-range-track { height: 1px; background: var(--ink); }
+.rrf input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6.5px; background: var(--red); border: 0; border-radius: 0; }
+.rrf input[type='range']::-moz-range-thumb { width: 14px; height: 14px; background: var(--red); border: 0; border-radius: 0; }
+
+@media (max-width: 480px) {
+  .rrf__cols { grid-template-columns: 1fr; }
+}

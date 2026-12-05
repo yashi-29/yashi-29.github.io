@@ -1,0 +1,60 @@
+.index { background: var(--white); border-top: 1px solid var(--line); }
+
+.matrix { display: none; }
+
+.matrix table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.matrix th, .matrix td { padding: 0; }
+
+.matrix thead th {
+  height: 132px; vertical-align: bottom; text-align: left;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 500;
+}
+.matrix thead th:first-child { width: 26%; }
+.matrix__count { width: 5%; text-align: right !important; padding-bottom: 10px !important; }
+.matrix__corner { padding-bottom: 10px !important; }
+.matrix thead a {
+  display: block; height: 100%; position: relative;
+}
+.matrix thead a span {
+  position: absolute; left: 50%; bottom: 10px;
+  transform-origin: left bottom; transform: rotate(-52deg) translateX(0);
+  white-space: nowrap; font-size: 14px;
+  transition: color 0.25s;
+}
+.matrix thead th[data-lit='true'] a span { color: var(--red); font-weight: 600; }
+.matrix thead a:hover span { color: var(--red); }
+
+.matrix__group th {
+  text-align: left; padding: 22px 0 8px !important;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 400;
+  color: var(--red-deep);
+}
+
+.matrix tbody tr:not(.matrix__group) { border-bottom: 1px solid var(--line); transition: opacity 0.25s, background 0.25s; }
+.matrix tbody tr[data-dim='true'] { opacity: 0.3; }
+.matrix tbody tr[data-lit='true'] { background: var(--paper); }
+.matrix tbody th[scope='row'] {
+  text-align: left; font-weight: 500; font-size: 16px; padding: 9px 0 !important;
+  transition: color 0.25s, transform 0.4s var(--ease-out);
+}
+.matrix tbody tr[data-lit='true'] th[scope='row'] { color: var(--red); transform: translateX(6px); }
+.matrix tbody tr[data-empty='true'] th[scope='row'] { color: var(--mute); font-weight: 400; }
+
+.matrix td { text-align: center; vertical-align: middle; }
+.matrix__mark { display: inline-block; width: 14px; height: 14px; background: var(--ink); transition: background 0.25s, transform 0.4s var(--ease-out); }
+.matrix td[data-lit='true'] .matrix__mark { background: var(--red); transform: scale(1.25); }
+.matrix__dot { display: inline-block; width: 3px; height: 3px; background: var(--line-strong); }
+.matrix__n { text-align: right !important; color: var(--mute); font-size: 12px; }
+
+/* list (mobile) */
+.skilllist { display: grid; gap: 32px; }
+.skilllist__g h3 { color: var(--red-deep); padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.skilllist li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.skilllist__n { font-weight: 500; }
+.skilllist__u { color: var(--mute); text-transform: none; font-size: 12px; }
+
+@media (min-width: 900px) {
+  .matrix { display: block; }
+  .skilllist { display: none; }
+}
