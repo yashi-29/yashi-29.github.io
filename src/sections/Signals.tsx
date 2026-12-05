@@ -40,7 +40,7 @@ function ProofViewer({ item, onClose }: { item: Signal | null; onClose: () => vo
           </header>
           <img src={item.proof.img} alt={`${item.proof.label} — ${item.title}, issued to Yashi Mishra`} width={1400} height={990} />
           <footer className="proofv__foot">
-            <span className="mono">Each certificate carries the issuer’s QR code for verification.</span>
+            <span className="mono">Open the PDF for the full, unedited original.</span>
             <a className="link" href={item.proof.pdf} target="_blank" rel="noopener noreferrer">
               Open original PDF <span className="arr" aria-hidden="true">↗</span>
             </a>

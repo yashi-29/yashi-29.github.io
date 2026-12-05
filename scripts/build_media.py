@@ -31,14 +31,23 @@ crop.save(OUT / "profile.webp", "WEBP", quality=80, method=6)
 crop.save(OUT / "profile.jpg", "JPEG", quality=82, optimize=True, progressive=True)
 
 # -------------------------------------------------------------- certificates
+# slug -> (source file, optional preview crop as page fractions (x0, y0, x1, y1))
 CERTS = {
-    "cert-iiser-bhopal": "iitBhopal_certificate.pdf",
-    "cert-wie-hackx": "Nirma_hackathon.pdf",
-    "cert-codefusion": "CodeFusion_HackerRank.pdf",
+    "cert-iiser-bhopal": ("iitBhopal_certificate.pdf", None),
+    "cert-wie-hackx": ("Nirma_hackathon.pdf", None),
+    "cert-codefusion": ("CodeFusion_HackerRank.pdf", None),
+    # A4 portrait scan: preview only the certificate band (the PDF itself is copied unedited)
+    "cert-aavishkar": ("Aavishkar 2026.pdf", (0.0, 0.225, 1.0, 0.765)),
 }
-for slug, name in CERTS.items():
+for slug, (name, frac) in CERTS.items():
     doc = fitz.open(SRC / name)
-    pix = doc[0].get_pixmap(dpi=110)
+    page = doc[0]
+    clip = None
+    if frac:
+        r = page.rect
+        clip = fitz.Rect(r.x0 + r.width * frac[0], r.y0 + r.height * frac[1],
+                         r.x0 + r.width * frac[2], r.y0 + r.height * frac[3])
+    pix = page.get_pixmap(dpi=140 if frac else 110, clip=clip)
     im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     im.thumbnail((1400, 1400), Image.LANCZOS)
     im.save(OUT / f"{slug}.webp", "WEBP", quality=78, method=6)

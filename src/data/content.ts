@@ -364,8 +364,14 @@ export const signals: Signal[] = [
   {
     year: '2026',
     title: 'Aavishkar 2026',
-    stamp: 'Department Topper',
-    body: 'Top position across the COT Department, presenting EchoGraph live to judges and a technical evaluation panel.',
+    stamp: '1st Position · Dept. Topper',
+    body: 'Secured 1st position at the Aavishkar 2026 Project Fair — top of the COT Department — presenting EchoGraph live to judges and a technical evaluation panel.',
+    proof: {
+      img: '/media/cert-aavishkar.webp',
+      pdf: '/media/cert-aavishkar.pdf',
+      label: 'Certificate of achievement',
+      issuer: 'Silver Oak University',
+    },
   },
   {
     year: '2026',
